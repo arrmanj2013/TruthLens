@@ -339,10 +339,16 @@ export default function HomePage() {
 
   return (
     <main className="pageWrap">
-      <section className="heroCard">
+      <div className="bgOrb bgOrbOne" />
+      <div className="bgOrb bgOrbTwo" />
+      <div className="bgGrid" />
+
+      <section className="heroCard heroGlow">
         <p className="eyebrow">AI Trivia Studio</p>
         <h1>Think fast. Learn instantly.</h1>
-        <p className="subText">A clean trivia experience with live AI, instant feedback, and friendly competition.</p>
+        <p className="subText">
+          A futuristic trivia experience with live AI, instant feedback, and friendly competition.
+        </p>
 
         <div className="howItWorks">
           <h2>How-It-Works</h2>
@@ -366,7 +372,7 @@ export default function HomePage() {
       )}
 
       {!session ? (
-        <section className="card">
+        <section className="card cardElevated">
           <h2>Account Access</h2>
           <div className="modeRow">
             <button
@@ -428,7 +434,7 @@ export default function HomePage() {
         </section>
       ) : (
         <>
-          <section className="card">
+          <section className="card cardElevated">
             <div className="topBar">
               <div>
                 <h2>Play Trivia</h2>
@@ -517,7 +523,7 @@ export default function HomePage() {
             )}
           </section>
 
-          <section className="card">
+          <section className="card cardElevated">
             <div className="leaderboardHead">
               <h2>Leaderboard</h2>
               <button className="smallBtn" onClick={loadLeaderboard}>
