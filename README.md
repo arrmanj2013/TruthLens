@@ -1,87 +1,61 @@
-# AI Trivia Generator
+# TruthLens Web (Local First)
 
-A polished local-first trivia app with:
-- Sign up, login, reset password (Supabase Auth)
-- Category + difficulty picker
-- AI question generation (OpenAI) with robust mock fallback bank
-- Timer by difficulty (Easy 30s, Medium 45s, Hard 60s)
-- Instant red/green answer feedback + correct-answer reveal
-- Next question flow
-- Persistent score + leaderboard via Supabase
+TruthLens is now a web app focused on AI-vs-real video detection.
 
-## Quick Start
+## Run locally
 
 ```bash
 cd /Users/armanjain/Documents
 npm install
-cp .env.example .env.local
-```
-
-Set `.env.local`:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-OPENAI_API_KEY=
-OPENAI_MODEL=gpt-4o-mini
-```
-
-Run:
-
-```bash
 npm run dev
 ```
 
-Open `http://localhost:3000`
+Open: `http://localhost:3000`
 
-## Supabase Setup (Required)
+## Detection modes
 
-1. Create a Supabase project.
-2. Get values from:
-- `Settings -> Data API`: Project URL
-- `Settings -> API Keys`: Publishable key (`sb_publishable_...`) => this is your anon key.
-3. Add both to `.env.local`.
+- `local-fallback`: built-in heuristic signals (development baseline)
+- `provider`: calls a real external detector endpoint for production-grade inference
 
-## Leaderboard Setup (1 minute)
+## Configure real detector
 
-In Supabase SQL editor, run:
-- [`supabase/setup.sql`](/Users/armanjain/Documents/supabase/setup.sql)
+Set these env vars in `.env.local`:
 
-This creates `public.user_scores` and policies so each user can update only their own row.
-
-## Vercel Deploy
-
-```bash
-npm i -g vercel
-vercel login
-vercel
-vercel --prod
+```env
+DETECTOR_WEBHOOK_URL=https://your-detector-api/analyze
+DETECTOR_WEBHOOK_BEARER=your_token_optional
 ```
 
-Then in Vercel project settings add env vars:
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `OPENAI_API_KEY` (optional)
-- `OPENAI_MODEL`
+Expected JSON response from your detector provider:
 
-Also in Supabase Auth URL config, allow:
-- `http://localhost:3000`
-- your Vercel domain (for example `https://your-app.vercel.app`)
+```json
+{
+  "verdict": "Likely AI-Generated",
+  "aiProbability": 87,
+  "confidence": 81,
+  "riskLevel": "High",
+  "explanation": "Temporal and lip-sync inconsistencies detected",
+  "indicators": {
+    "faceAnomaly": 0.74,
+    "audioMismatch": 0.62
+  }
+}
+```
 
-## Scoring Rules
+## API endpoint
 
-- Attempted question: `+1 x difficulty multiplier`
-- Correct answer bonus: `+3 x difficulty multiplier`
-- Timeout: question ends and reveals answer, no points awarded
+`POST /api/detect`
 
-## Definition of Done Coverage
+Request body:
 
-- Home intro with simple How-It-Works
-- User sign-up/login/reset
-- Required categories
-- 4 answer options
-- Immediate red/green correctness feedback
-- Correct answer reveal when wrong or timed out
-- Next question flow with reset state
-- Timer + leaderboard bonus features
-- Works locally and is Vercel-ready
+```json
+{
+  "sourceType": "url",
+  "sourceUrl": "https://example.com/video.mp4",
+  "fileName": "video.mp4",
+  "mimeType": "video/mp4",
+  "sizeBytes": 1234567
+}
+```
+
+Response includes `mode` so you know whether you are using real provider or local fallback.

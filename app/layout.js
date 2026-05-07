@@ -1,8 +1,8 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'AI Trivia Generator',
-  description: 'Generate trivia questions with AI and play instantly.'
+  title: 'TruthLens Web',
+  description: 'AI vs Real video detection web app'
 };
 
 export default function RootLayout({ children }) {

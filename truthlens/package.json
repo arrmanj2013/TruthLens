@@ -1,0 +1,14 @@
+{
+  "name": "truthlens",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "setup": "npm --prefix apps/mobile install && python3 -m venv apps/api/.venv && . apps/api/.venv/bin/activate && pip install -r apps/api/requirements.txt",
+    "api": ". apps/api/.venv/bin/activate && uvicorn app.main:app --reload --port 8000 --app-dir apps/api",
+    "mobile": "npm --prefix apps/mobile start",
+    "dev": "concurrently \"npm run api\" \"npm run mobile\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

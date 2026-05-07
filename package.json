@@ -6,12 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "detector:setup": "cd truthlens-detector && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt",
+    "detector": "cd truthlens-detector && . .venv/bin/activate && uvicorn app.main:app --host 127.0.0.1 --port 9000",
+    "truthlens:dev": "concurrently -n detector,web -c cyan,green \"npm run detector\" \"npm run dev\""
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.50.0",
     "next": "^16.2.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }
